@@ -1,0 +1,19 @@
+# Just the Docs 站点配置
+# 部署到 GitHub Pages 子路径时，GitHub Actions 会自动注入 baseurl，
+# 因此这里不需要手写 baseurl。
+
+title: 我的文档站
+description: 使用 Just the Docs 主题构建的文档站点
+theme: just-the-docs
+
+# 部署到个人/组织主页仓库（<用户名>.github.io）时取消注释，指向你的实际域名：
+# url: https://<用户名>.github.io
+
+# 顶部辅助链接（可选）
+# aux_links:
+#   模板仓库: https://github.com/just-the-docs/just-the-docs-template
+
+# 导航顺序 / 排除项可在此按需扩展
+# nav_external_links:
+#   - title: GitHub
+#     url: https://github.com
