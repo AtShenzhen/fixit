@@ -1,0 +1,22 @@
+/* 站点级自定义样式：让整体更现代、大气 */
+:root {
+  --sl-color-accent-high: #4f46e5;
+}
+
+/* 首页 Hero 区域 */
+.hero {
+  background: linear-gradient(135deg, #eef2ff 0%, #ffffff 60%, #f5f3ff 100%);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* 卡片网格间距 */
+.card-grid {
+  margin-top: 1rem;
+}
+
+/* 表格更清爽 */
+.markdown table th {
+  background: var(--sl-color-gray-6);
+}

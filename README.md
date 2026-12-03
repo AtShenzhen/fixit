@@ -1,43 +1,40 @@
-# Just the Docs 文档站
+# 我的文档站（Astro Starlight）
 
-基于 [Just the Docs](https://just-the-docs.github.io/)（Jekyll 主题）构建的文档站点。
+现代图文教程文档站 Demo，基于 [Astro Starlight](https://starlight.astro.build/)。
 
 ## 目录结构
 
 ```
 .
 ├── .github/workflows/pages.yml   # GitHub Actions 构建 + 发布工作流
-├── .ruby-version                 # 固定 Ruby 版本
-├── Gemfile                       # 依赖（jekyll + just-the-docs）
-├── _config.yml                   # 站点配置
-├── index.md                      # 首页
-└── README.md                     # 本说明
+├── astro.config.mjs              # 站点 / 子路径 / 侧边栏配置
+├── package.json                  # npm 脚本与依赖
+├── src/content/docs/             # 多级分类内容（MDX）
+│   ├── index.mdx                 # 首页
+│   ├── phones/                   # 手机 → 各OS → 品牌/型号
+│   └── tablets/                  # 平板电脑 → iPad/安卓平板
+├── src/content.config.ts         # 内容集合 schema
+├── src/styles/custom.css         # 自定义样式
+└── public/img/                   # 插图
 ```
 
-## 本地预览（需安装 Ruby 3.3+）
+## 本地开发
 
 ```bash
-bundle install
-bundle exec jekyll serve
-# 打开 http://localhost:4000
+npm install
+npm run dev        # http://localhost:4321
 ```
 
 ## 部署到 GitHub Pages（自动化）
 
-1. 把本目录推送到 GitHub 仓库的 `main` 分支（目录结构需在仓库根目录）。
-2. 在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-3. 推送后 GitHub Actions 自动执行 `bundle install && jekyll build` 并发布。
-4. 站点地址：`https://<用户名>.github.io/<仓库名>/`，可在 **Actions** 页查看构建日志。
+1. 推送到 `main` 分支。
+2. 仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。
+3. GitHub Actions 自动 `npm ci && npm run build` 并发布。
+4. 站点地址：`https://atshenzhen.github.io/fixit/`。
 
-> 首次发布可能有最多约 10 分钟延迟。
+> `astro.config.mjs` 中已设 `site` 与 `base: '/fixit/'`，子路径部署链接不会错。
 
-## 备选：Deploy from a branch
+## 内容扩展
 
-不使用 Actions 时，可在 **Settings → Pages → Source** 选择 **Deploy from a branch**，
-分支 `main`、目录 `/ (root)`，由 GitHub 内置 Jekyll 构建自动发布。
-
-## 自定义
-
-- **标题 / 描述**：编辑 `_config.yml` 的 `title` 与 `description`。
-- **导航**：给页面 front matter 加 `nav_order` 控制顺序，用子目录组织层级。
-- **主题色 / 布局**：编辑 `_config.yml` 的 `color_scheme` 等字段（详见官方文档）。
+- 在 `src/content/docs/` 下新建文件夹即自动成为侧边栏分组（`autogenerate`）。
+- 使用内置组件：`<Card>`、`<Tabs>`、`<Steps>`、`<LinkCard>`、`:::note` 等。

@@ -1,0 +1,24 @@
+---
+title: 首页
+description: 现代图文教程文档站 Demo（Astro Starlight）
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<div class="hero">
+
+# 欢迎来到我的文档站
+
+这是一个用 **Astro Starlight** 构建的**现代图文教程**文档站 Demo。
+多级分类：设备 → 操作系统 → 品牌 / 型号，左侧侧边栏自动生成树形导航。
+
+</div>
+
+<CardGrid>
+  <Card title="手机" href="/fixit/phones/">
+    按 **Windows / 安卓 / 苹果** 操作系统细分，再下钻到品牌与型号。
+  </Card>
+  <Card title="平板电脑" href="/fixit/tablets/">
+    按 **iPad / 安卓平板** 分类。
+  </Card>
+</CardGrid>

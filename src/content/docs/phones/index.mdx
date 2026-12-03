@@ -1,0 +1,32 @@
+---
+title: 手机
+description: 手机分类：按操作系统细分，再按品牌与型号
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+# 手机
+
+手机分类总览。点击下方任一操作系统进入对应机型列表。
+
+![手机分类示意图](/fixit/img/phones.svg)
+
+<CardGrid>
+  <Card title="Windows 操作系统" href="/fixit/phones/windows/">
+    曾搭载 Windows Phone / Windows 10 Mobile 的机型。
+  </Card>
+  <Card title="安卓操作系统" href="/fixit/phones/android/">
+    运行 Android 的主流品牌手机。
+  </Card>
+  <Card title="苹果操作系统" href="/fixit/phones/ios/">
+    运行 iOS 的 iPhone 系列。
+  </Card>
+</CardGrid>
+
+## 按品牌快速直达
+
+| 品牌 | 入口 |
+|------|------|
+| 三星 / 华为 / 小米 / OPPO | [安卓品牌与型号](/fixit/phones/android/brands/) |
+| iPhone 15 / 16 系列 | [苹果品牌与型号](/fixit/phones/ios/brands/) |
+| 微软 Lumia / 惠普 / 华硕 | [Windows 品牌与型号](/fixit/phones/windows/brands/) |
